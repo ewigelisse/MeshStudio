@@ -1,0 +1,23 @@
+public class Texture extends Asset {
+    private int resolution  = 1024;
+
+    public Texture(String name, int resolution) {
+        super(name);
+        setResolution(resolution);
+    }
+    public int getResolution() {
+        return resolution;
+    }
+    public final void setResolution(int resolution) {
+        if (resolution > 0 ) {
+            this.resolution = resolution;
+        } else {
+            System.out.println("Error: Resolution must be positive.");
+        }
+    }
+    @Override
+    public void displayInfo(){
+        System.out.println("Name: " + getName());
+        System.out.println("Resolution: " + resolution);
+    }
+}
