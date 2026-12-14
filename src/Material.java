@@ -4,14 +4,10 @@ public class Material extends Asset {
 
     public Material(String name, String color, double shininess) {
         super(name);
-        setColor(color);
-        setShininess(shininess);
     }
 
     public Material(String name) {
         super(name);
-        setColor(color);
-        setShininess(shininess);
     }
 
     public String getColor() {

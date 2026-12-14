@@ -3,13 +3,9 @@ public class Model3D extends Asset{
     private String fileFormat = "OBJ" ;
     public Model3D(String name, int polygonCount, String fileFormat) {
         super(name);
-        setPolygonCount(polygonCount);
-        setFileFormat(fileFormat);
     }
     public Model3D(String name) {
         super(name);
-        setPolygonCount(polygonCount);
-        setFileFormat(fileFormat);
     }
     public int getPolygonCount() {
         return polygonCount;

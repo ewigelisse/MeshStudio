@@ -1,5 +1,4 @@
 public class MeshStudioTest {
-    public class Main {
         public static void main(String[] args) {
             AssetLibrary library = new AssetLibrary();
 
@@ -28,6 +27,4 @@ public class MeshStudioTest {
             System.out.println("Total created: " + Asset.getTotalAssets());
             System.out.println("Library count: " + library.getAssetCount());
         }
-    }
-
 }
