@@ -8,6 +8,8 @@ public class Model3D extends Asset{
     }
     public Model3D(String name) {
         super(name);
+        setPolygonCount(polygonCount);
+        setFileFormat(fileFormat);
     }
     public int getPolygonCount() {
         return polygonCount;
