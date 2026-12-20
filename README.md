@@ -1,36 +1,120 @@
 # MeshStudio — 3D Asset Management System
 
-MeshStudio is a console-based Java application for creating, categorizing,
-managing and analyzing 3D asset information (3D models, textures and materials)
-using Object-Oriented Programming principles.
+## Project Information
 
-> MeshStudio does not edit real 3D files. It manages the *information* about
-> 3D assets with an OOP design.
+- Student Name: Muhterem Hoser
+- Student ID: 1007587
+- University: International Balkan University
+- Course: Object-Oriented Programming
+- Project Topic: 3D Asset Management System
+- Programming Language: Java
 
-## Planned class structure
+## Project Overview
 
-| Class          | Responsibility                              |
-|----------------|---------------------------------------------|
-| `Asset`        | Abstract parent class with shared properties |
-| `Model3D`      | Manages 3D models (extends `Asset`)         |
-| `Texture`      | Manages texture information (extends `Asset`) |
-| `Material`     | Defines materials assigned to 3D models     |
-| `AssetLibrary` | Stores and manages assets (`ArrayList<Asset>`) |
-| `Main`         | Console menu and application entry point    |
+MeshStudio is a console-based Java application for managing digital assets used in 3D modeling.
 
-## OOP concepts covered
+Users can add, view, search for and remove 3D models, textures and materials. They can also view statistics about their assets.
 
-Encapsulation · Inheritance · Abstract classes & methods · Method overloading ·
-Method overriding · Runtime polymorphism · Collections (`ArrayList`) ·
-Static members
+The application focuses on organizing asset information without modifying the original 3D files. It was developed using Object-Oriented Programming (OOP) principles.
 
-## How to run
+## Features
+
+- Add 3D models, textures and materials
+- Display all assets
+- Search assets by name
+- Support case-sensitive and case-insensitive searches
+- Remove assets from the library
+- Display asset statistics
+- Validate user input
+- Handle invalid menu selections
+
+## Class Structure
+
+| Class | Responsibility |
+|-------|----------------|
+| `Asset` | Abstract parent class that defines common asset properties and methods. |
+| `Model3D` | Represents a 3D model with a polygon count and file format. |
+| `Texture` | Represents a texture with a resolution value. |
+| `Material` | Represents a material with color and shininess properties. |
+| `AssetLibrary` | Stores and manages assets using an ArrayList. |
+| `Main` | Handles user input and displays the console menu. |
+| `MeshStudioTest` | Tests the main functionalities of the application. |
+
+## System Architecture
+
+MeshStudio uses an abstract class called `Asset` as the base class for `Model3D`, `Texture` and `Material`. These subclasses share common properties and methods, but each overrides `displayInfo()` to show its own details.
+
+`AssetLibrary` stores different types of assets in a single `ArrayList<Asset>`. This is an example of aggregation because assets can exist independently of the library.
+
+The `Main` class handles user input and works with `AssetLibrary` to manage assets. The `MeshStudioTest` class tests the main features of the application.
+
+This design supports code reuse, encapsulation and runtime polymorphism.
+
+## OOP concepts
+
+- Encapsulation: Private fields are accessed and modified using getters and setters.
+- Inheritance: Model3D, Texture and Material inherit from the Asset class.
+- Abstraction: The abstract Asset class defines shared properties and declares the abstract displayInfo() method.
+- Polymorphism: The same displayInfo() method behaves differently depending on the asset type.
+- Method Overloading: searchAsset() can be called with different sets of parameters.
+- Method Overriding: Each subclass overrides displayInfo() to show its own details.
+- Aggregation: AssetLibrary stores assets that can exist independently of the library.
+- Static Members: The static variable totalAssets keeps track of how many assets have been created.
+- Collections: An ArrayList<Asset> allows different types of assets to be stored together.
+
+## How to Run
+
+### Requirements
+
+- Java Development Kit (JDK)
+
+### Compile
+
+Open a terminal in the project root directory and run:
 
 ```bash
 javac -d out src/*.java
+```
+
+### Run the Application
+
+```bash
 java -cp out Main
 ```
 
-## Status
+### Run the Tests
 
-🚧 In development — Phase 1: `Model3D` class.
+```bash
+java -cp out MeshStudioTest
+```
+
+## Example Usage
+
+The folowing example shows how to search for a material named Gold using a case-insensitive search.
+
+```text
+Select an option: 5
+Enter asset name to search: gold
+Ignore case? (true/false): true
+
+Name: Gold
+Color: Yellow
+Shininess: 80.0
+```
+
+## Testing
+
+The MeshStudioTest class demonstrates the following operations:
+
+- Creating different types of assets
+- Adding assets to the library
+- Displaying asset information
+- Searching for assets
+- Removing assets
+- Checking the total number of created assets
+- Checking the current library size
+
+## UML Diagrams
+
+- [UML Class Diagram](UML/MeshStudio-UML-withoutDependency.pdf)
+- [UML Class Diagram with Dependencies](UML/MeshStudio-UML-withDependency.pdf)
