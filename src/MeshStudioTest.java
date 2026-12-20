@@ -26,5 +26,11 @@ public class MeshStudioTest {
             System.out.println("--- NEW ASSET OUTSIDE LIBRARY ---");
             System.out.println("Total created: " + Asset.getTotalAssets());
             System.out.println("Library count: " + library.getAssetCount());
+
+            System.out.println("--- SEARCH (overloaded method) ---");
+            Asset found = library.searchAsset("gold");
+            if (found != null) {
+                found.displayInfo();
+            }
         }
 }

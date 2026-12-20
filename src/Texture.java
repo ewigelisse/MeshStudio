@@ -1,3 +1,4 @@
+// REQUIREMENT 1, 2 – Inheritance: Texture is-a Asset
 public class Texture extends Asset {
     private int resolution  = 1024;
 
@@ -15,6 +16,7 @@ public class Texture extends Asset {
             System.out.println("Error: Resolution must be positive.");
         }
     }
+    // REQUIREMENT 3 – Overriding: displayInfo()
     @Override
     public void displayInfo(){
         System.out.println("Name: " + getName());

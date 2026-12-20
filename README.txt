@@ -90,7 +90,7 @@ java -cp out MeshStudioTest
 
 ## Example Usage
 
-The folowing example shows how to search for a material named Gold using a case-insensitive search.
+The following example shows how to search for a material named Gold using a case-insensitive search.
 
 ```text
 Select an option: 5
@@ -108,13 +108,12 @@ The MeshStudioTest class demonstrates the following operations:
 
 - Creating different types of assets
 - Adding assets to the library
-- Displaying asset information
-- Searching for assets
 - Removing assets
 - Checking the total number of created assets
 - Checking the current library size
 
 ## UML Diagrams
 
-- [UML Class Diagram](UML/MeshStudio-UML-withoutDependency.pdf)
-- [UML Class Diagram with Dependencies](UML/MeshStudio-UML-withDependency.pdf)
+- [UML Class Diagram](UML/UML_Diagram.pdf)
+- [UML Class Diagram with Dependencies](UML/UML_WithDependency.pdf)
+  UML_Diagram.pdf is the main class diagram. UML_WithDependency.pdf is an extended version that also shows the dependency relationships of Main and MeshStudioTest.

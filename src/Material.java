@@ -1,9 +1,13 @@
+// REQUIREMENT 1, 2 – Inheritance: Material is-a Asset
 public class Material extends Asset {
     private String color = "White";
     private double shininess = 0;
 
+    // REQUIREMENT 3 – Overloading: constructor with different parameters
     public Material(String name, String color, double shininess) {
         super(name);
+        setColor(color);
+        setShininess(shininess);
     }
 
     public Material(String name) {
@@ -32,7 +36,7 @@ public class Material extends Asset {
             System.out.println("Error: Shininess must be between 0 and 100.");
         }
     }
-
+    // REQUIREMENT 3 – Overriding: displayInfo()
     @Override
     public void displayInfo() {
         System.out.println("Name: " + getName());

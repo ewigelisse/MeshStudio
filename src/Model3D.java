@@ -1,8 +1,12 @@
+// REQUIREMENT 1, 2 – Inheritance: Model3D is-a Asset
 public class Model3D extends Asset{
     private int polygonCount = 0;
     private String fileFormat = "OBJ" ;
+    // REQUIREMENT 3 – Overloading: constructor with different parameters
     public Model3D(String name, int polygonCount, String fileFormat) {
         super(name);
+        setPolygonCount(polygonCount);
+        setFileFormat(fileFormat);
     }
     public Model3D(String name) {
         super(name);
@@ -29,6 +33,7 @@ public class Model3D extends Asset{
             System.out.println("Error: Unsupported file format.");
         }
     }
+    // REQUIREMENT 3 – Overriding: displayInfo()
     @Override
     public void displayInfo() {
         System.out.println("Name: " + getName());

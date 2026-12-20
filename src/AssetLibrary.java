@@ -1,6 +1,7 @@
 import java.util.ArrayList;
-public class AssetLibrary {
-    private final ArrayList<Asset> assets = new ArrayList<>();
+
+public class AssetLibrary { // REQUIREMENT 1 – Manages a group of Asset objects (aggregation)
+    private final ArrayList<Asset> assets = new ArrayList<>(); // REQUIREMENT 5 – Collections: ArrayList<Asset>
 
     public void addAsset(Asset asset) {
         if (asset != null) {
@@ -15,7 +16,7 @@ public class AssetLibrary {
             System.out.println("No assets found.");
         } else {
             for (Asset asset : assets) {
-                asset.displayInfo();
+                asset.displayInfo(); // Runtime polymorphism: the subclass version of displayInfo() is called
             }
         }
     }
@@ -23,6 +24,8 @@ public class AssetLibrary {
     public int getAssetCount() {
         return assets.size();
     }
+
+    // REQUIREMENT 3 – Overloading: searchAsset with different parameters
     public Asset searchAsset(String name) {
         return searchAsset(name, true);
     }
@@ -36,12 +39,12 @@ public class AssetLibrary {
             if (ignoreCase) {
                 if (asset.getName().equalsIgnoreCase(name)) {
                     return asset;
-                    }
-                } else {
-                    if (asset.getName().equals(name)) {
-                        return asset;
-                    }
                 }
+            } else {
+                if (asset.getName().equals(name)) {
+                    return asset;
+                }
+            }
         }
         return null;
     }
