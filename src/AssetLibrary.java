@@ -23,22 +23,31 @@ public class AssetLibrary {
     public int getAssetCount() {
         return assets.size();
     }
-
     public Asset searchAsset(String name) {
+        return searchAsset(name, true);
+    }
+
+    public Asset searchAsset(String name, boolean ignoreCase) {
         if (name == null || name.isBlank()) {
             System.out.println("Error: Name cannot be null or blank.");
             return null;
         }
         for (Asset asset : assets) {
-            if (asset.getName().equalsIgnoreCase(name)) {
-                return asset;
-            }
+            if (ignoreCase) {
+                if (asset.getName().equalsIgnoreCase(name)) {
+                    return asset;
+                    }
+                } else {
+                    if (asset.getName().equals(name)) {
+                        return asset;
+                    }
+                }
         }
         return null;
     }
 
     public boolean removeAsset(String name) {
-        Asset foundAsset = searchAsset(name);
+        Asset foundAsset = searchAsset(name, true);
         if (foundAsset != null) {
             assets.remove(foundAsset);
             return true;

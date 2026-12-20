@@ -63,7 +63,10 @@ public class Main {
                     case 5:
                         System.out.print("Enter asset name to search: ");
                         String searchName = scanner.nextLine();
-                        Asset found = library.searchAsset(searchName);
+                        System.out.print("Ignore case? (true/false): ");
+                        boolean ignoreCase = scanner.nextBoolean();
+                        scanner.nextLine();
+                        Asset found = library.searchAsset(searchName, ignoreCase);
                         if (found != null) {
                             found.displayInfo();
                         } else {
