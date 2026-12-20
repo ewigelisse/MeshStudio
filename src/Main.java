@@ -1,5 +1,6 @@
 import java.util.Scanner;
 import java.util.InputMismatchException;
+
 public class Main {
     public static void main(String[] args) {
         Scanner scanner = new Scanner(System.in);
@@ -93,14 +94,13 @@ public class Main {
                     default:
                         System.out.println("Invalid choice");
                 }
-            }
-            catch (InputMismatchException e) {
+            } catch (InputMismatchException e) {
                 System.out.println("Wrong input");
                 scanner.nextLine();
-            }
-            catch (IllegalArgumentException e) {
+            } catch (IllegalArgumentException e) {
                 System.out.println("Error: " + e.getMessage() + " Asset was not added.");
             }
-        } scanner.close();
+        }
+        scanner.close();
     }
 }

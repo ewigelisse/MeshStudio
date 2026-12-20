@@ -41,13 +41,18 @@ The application focuses on organizing asset information without modifying the or
 | `Main` | Handles user input and displays the console menu. |
 | `MeshStudioTest` | Tests the main functionalities of the application. |
 
+
 ## System Architecture
 
-MeshStudio uses an abstract class called `Asset` as the base class for `Model3D`, `Texture` and `Material`. These subclasses share common properties and methods, but each overrides `displayInfo()` to show its own details.
+MeshStudio uses an abstract class called `Asset` as the base class for `Model3D`, `Texture` and `Material` (inheritance). These subclasses share common properties and methods, but each overrides `displayInfo()` to show its own details.
 
-`AssetLibrary` stores different types of assets in a single `ArrayList<Asset>`. This is an example of aggregation because assets can exist independently of the library.
+`AssetLibrary` stores different types of assets in a single `ArrayList<Asset>`. The relationship between `AssetLibrary` and `Asset` is an association of the aggregation type: assets are created outside the library and passed in with `addAsset()`, so they can exist independently of the library.
 
-The `Main` class handles user input and works with `AssetLibrary` to manage assets. The `MeshStudioTest` class tests the main features of the application.
+`Main` and `MeshStudioTest` have dependency relationships with `AssetLibrary`, `Asset`, `Model3D`, `Texture` and `Material`. They create these objects as local variables inside `main()` and call their methods, but they do not store them as fields.
+
+There is no composition in this design, because no class creates and fully controls the lifetime of another class's objects.
+
+These relationships work together as follows: when the user selects an option, `Main` creates the asset object and passes it to `AssetLibrary`. When the assets are displayed, `AssetLibrary` calls `displayInfo()` on each `Asset`, and the JVM runs the correct subclass version at runtime.
 
 This design supports code reuse, encapsulation and runtime polymorphism.
 
@@ -60,6 +65,7 @@ This design supports code reuse, encapsulation and runtime polymorphism.
 - Method Overloading: searchAsset() can be called with different sets of parameters.
 - Method Overriding: Each subclass overrides displayInfo() to show its own details.
 - Aggregation: AssetLibrary stores assets that can exist independently of the library.
+- Dependency: Main and MeshStudioTest use the other classes only as local variables inside main().
 - Static Members: The static variable totalAssets keeps track of how many assets have been created.
 - Collections: An ArrayList<Asset> allows different types of assets to be stored together.
 
@@ -67,7 +73,7 @@ This design supports code reuse, encapsulation and runtime polymorphism.
 
 ### Requirements
 
-- Java Development Kit (JDK)
+- Java Development Kit (JDK) 11 or newer (the code uses String.isBlank())
 
 ### Compile
 
