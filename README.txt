@@ -8,7 +8,7 @@
 - Course: Object-Oriented Programming
 - Project Topic: 3D Asset Management System
 - Programming Language: Java
-- GitHup Repository:
+- GitHub Repository:
 - https://github.com/ewigelisse/MeshStudio.git
 
 ## Project Overview
