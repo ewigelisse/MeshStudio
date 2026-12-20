@@ -26,14 +26,14 @@ public class Material extends Asset {
         if (color != null && !color.isBlank()) {
             this.color = color;
         } else {
-            System.out.println("Error: Color cannot be null or blank.");
+            throw new IllegalArgumentException("Color cannot be null or blank.");
         }
     }
     public final void setShininess(double shininess) {
         if (shininess >= 0.0 && shininess <= 100.0) {
             this.shininess = shininess;
         } else {
-            System.out.println("Error: Shininess must be between 0 and 100.");
+            throw new IllegalArgumentException("Shininess must be between 0 and 100.");
         }
     }
     // REQUIREMENT 3 – Overriding: displayInfo()

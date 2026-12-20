@@ -98,6 +98,9 @@ public class Main {
                 System.out.println("Wrong input");
                 scanner.nextLine();
             }
+            catch (IllegalArgumentException e) {
+                System.out.println("Error: " + e.getMessage() + " Asset was not added.");
+            }
         } scanner.close();
     }
 }

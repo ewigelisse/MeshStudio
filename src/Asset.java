@@ -20,7 +20,7 @@ public abstract class Asset {
         if (name != null && !name.isBlank()) {
             this.name = name;
         } else {
-            System.out.println("Asset name cannot be null or blank.");
+            throw new IllegalArgumentException("Asset name cannot be null or blank.");
         }
     }
 

@@ -13,7 +13,7 @@ public class Texture extends Asset {
         if (resolution > 0 ) {
             this.resolution = resolution;
         } else {
-            System.out.println("Error: Resolution must be positive.");
+            throw new IllegalArgumentException("Resolution must be positive.");
         }
     }
     // REQUIREMENT 3 – Overriding: displayInfo()

@@ -21,7 +21,7 @@ public class Model3D extends Asset{
         if (polygonCount >= 0) {
             this.polygonCount = polygonCount;
         } else  {
-            System.out.println("Error: Polygon count cannot be negative.");
+            throw new IllegalArgumentException("Polygon count cannot be negative.");
         }
     }
     public final void setFileFormat(String fileFormat) {
@@ -30,7 +30,7 @@ public class Model3D extends Asset{
                 "STL".equals(fileFormat)) {
             this.fileFormat = fileFormat;
         } else {
-            System.out.println("Error: Unsupported file format.");
+            throw new IllegalArgumentException("Unsupported file format.");
         }
     }
     // REQUIREMENT 3 – Overriding: displayInfo()
