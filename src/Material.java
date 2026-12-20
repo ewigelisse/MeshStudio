@@ -8,10 +8,12 @@ public class Material extends Asset {
         super(name);
         setColor(color);
         setShininess(shininess);
+        increaseTotalAssets();
     }
 
     public Material(String name) {
         super(name);
+        increaseTotalAssets();
     }
 
     public String getColor() {

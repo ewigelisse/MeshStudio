@@ -5,6 +5,7 @@ public class Texture extends Asset {
     public Texture(String name, int resolution) {
         super(name);
         setResolution(resolution);
+        increaseTotalAssets();
     }
     public int getResolution() {
         return resolution;

@@ -5,7 +5,6 @@ public abstract class Asset {
 
     public Asset(String name) {
         setName(name);
-        totalAssets++;
     }
 
     public String getName() {
@@ -14,6 +13,11 @@ public abstract class Asset {
 
     public static int getTotalAssets() { // REQUIREMENT 6 – Static method
         return totalAssets;
+    }
+
+    // Static method: called by subclasses only after all validation succeeds
+    protected static void increaseTotalAssets() {
+        totalAssets++;
     }
 
     public final void setName(String name) {
